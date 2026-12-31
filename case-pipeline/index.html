@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5 PM Agents Around Ralph: A Review-Gated Delivery Pipeline - Eshan Deane</title>
-  <meta name="description" content="Built 5 PM agents (Lisa, Bart, Marge, Prince, Homer) around Ralph, an open-source autonomous coding agent. PM judgment held at the review gate; agents handle execution." />
+  <meta name="description" content="Built 3 PM agents (Lisa, Bart, Prince) around Ralph, an open-source autonomous coding agent. PM judgment held at the review gate; agents handle execution." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=a48bc80b" />
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
       <a href="/" class="brand"><span class="dot"></span>Eshan Deane</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#impact">Needle Movers</a>
+        <a href="/#strategy">Strategy</a>
+        <a href="/#impact">Shipped</a>
         <a href="/#ai">AI in Production</a>
         <a href="/#agents">How I Ship</a>
         <a href="/about/">About</a>
@@ -29,8 +30,9 @@
     <div class="container">
       <a href="/#impact" class="back-link">← Back to work</a>
       <p class="eyebrow">Case study 03 · Agentic delivery</p>
-      <h1>Built 5 PM agents around Ralph so my time goes to discovery and design</h1>
-      <p class="sub">Delivery was constrained by handoffs and context loss between phases. I built 5 PM agents (Lisa for discovery, Bart for prototyping, Marge for PRD, Prince for acceptance testing, Homer for orchestration) that wrap Ralph, an open-source autonomous coding agent that handles implementation. The pipeline runs review-gated: agents do the artifact work; I make the product calls.</p>
+      <h1>Built 3 PM agents around Ralph so my time goes to discovery and design</h1>
+      <p class="sub">Delivery was constrained by handoffs and context loss between phases. I built 3 PM agents (Lisa for discovery, Bart for prototyping, Prince for acceptance testing) that wrap Ralph, an open-source autonomous coding agent that handles implementation. The pipeline runs review-gated: agents do the artifact work; I make the product calls.</p>
+      <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 20px; max-width: 58ch; letter-spacing: 0.02em;"><strong style="color: var(--ink-soft);">Scope:</strong> Solo build, open source · github.com/eshandeane/delivery-agents (wraps Ralph for implementation)</p>
     </div>
   </section>
 
@@ -39,7 +41,7 @@
       <div class="result-grid">
         <div class="r"><span class="num">25</span><span class="lbl">features shipped in 13 weeks</span></div>
         <div class="r"><span class="num">27</span><span class="lbl">PRs, each gated on PM review against acceptance criteria</span></div>
-        <div class="r"><span class="num">5</span><span class="lbl">PM agents I built: Lisa, Bart, Marge, Prince, Homer (wrapping Ralph for implementation)</span></div>
+        <div class="r"><span class="num">5</span><span class="lbl">PM agents I built: Lisa, Bart, Prince (wrapping Ralph for implementation)</span></div>
       </div>
     </div>
   </div>
@@ -58,30 +60,23 @@
       <h3>02 · Bart - Prototyping</h3>
       <p>UI/UX prototyping agent that converts the approved discovery into prototypes built with real components from the design system, in a dedicated git worktree. Runs a loop of up to 15 iterations. Each iteration is a fresh Claude session that picks the next incomplete design task, then walks through build, review, and fix phases. The review phase scores 5 dimensions (visual clarity, interaction, consistency, accessibility, responsiveness) and requires a concrete browser action before each score is assigned. Cross-iteration memory lives in a learnings file so what Bart learned on the last task carries into the next.</p>
 
-      <h3>03 · Marge - PRD</h3>
-      <p>PRD writing agent. Turns the reviewed prototype and decisions into a PRD broken into user stories with explicit acceptance criteria (the contract the build and test phases run against). Drafts the PRD, then pressure-tests it through a 7-perspective review panel: engineering, design, exec, legal, UXR, skeptic, customer voice. Resolves must-fix issues across up to 2 revision cycles before shipping. Suggestions get deferred to a section at the bottom of the PRD.</p>
-
       <div class="callout">
         <div class="k">Ralph - Implementation (third-party, open-source)</div>
         <p>Ralph isn't one of the 5 agents I built. It's the open-source autonomous coding agent that handles implementation: reads the PRD's user stories, implements them, runs checks, commits, and opens a PR. My contribution at this step is the PRD-to-prd.json converter that feeds Ralph and the orchestration around it, so it builds the right thing.</p>
       </div>
 
-      <h3>04 · Prince - Acceptance testing</h3>
+      <h3>03 · Prince - Acceptance testing</h3>
       <p>Reads the PRD's acceptance criteria, spins up a Docker test DB, drives the browser through every criterion via Playwright, and outputs a structured pass/fail report with screenshots and a draft product announcement. On a failed criterion, enters an auto-fix loop: read the failure, attempt a fix, re-run the criterion, re-evaluate. Repeats until pass or flags the criterion for human review.</p>
-
-      <h3>05 · Homer - Orchestration</h3>
-      <p>The orchestrator agent. Runs unattended on a launchd schedule (3 times a day) and scans Jira tickets in Roadmap and Design status. For each Roadmap ticket, Homer searches Circleback, Slack, and Gmail for real signal on the problem; if three criteria pass (clear pain, named user, real signal), Homer triggers Lisa. For each Design ticket, Homer looks for an attached design brief and triggers Bart in worktree mode if found. Homer never transitions a Jira ticket status (that's always the PM's call); the comment thread Homer posts on each ticket is the audit trail.</p>
 
       <div class="callout">
         <div class="k">How it works - review-gated</div>
-        <p>Homer scans Jira and triggers Lisa on a ticket with real signal. Lisa produces a discovery doc; I review and decide on a solution. Bart produces prototypes against the chosen direction; I review and approve the design. Marge drafts the PRD and runs it through her 7-perspective review panel; I read the final PRD. Ralph implements against the PRD and opens a PR. Prince validates against acceptance criteria and reports pass/fail. My role stays on product judgment and tradeoffs at each gate. The agents handle execution.</p>
+        <p>I pick a Jira ticket with real signal and trigger Lisa on it. Lisa produces a discovery doc; I review and decide on a solution. Bart produces prototypes against the chosen direction; I review and approve the design. I use the prd-draft skill (the retired Marge agent, converted to a skill) to draft the PRD and pressure-test it through a 7-perspective review panel. Ralph implements against the PRD and opens a PR. Prince validates against acceptance criteria and reports pass/fail. My role stays on product judgment and tradeoffs at each gate. The agents handle execution.</p>
       </div>
 
       <h2>Stack</h2>
       <div class="stack-list">
         <span class="chip-plain">Claude Code</span>
         <span class="chip-plain">MCP (Atlassian, Slack, Gmail, Circleback, Fathom)</span>
-        <span class="chip-plain">launchd (Homer scheduled runs)</span>
         <span class="chip-plain">Docker (Prince test DB)</span>
         <span class="chip-plain">Playwright (Bart review + Prince testing)</span>
         <span class="chip-plain">git worktrees (Bart isolated branches)</span>
@@ -120,10 +115,11 @@
       <div class="footer-inner">
         <div class="brand-blk">
           <div class="n">Eshan Deane</div>
-          <div class="t">Builder PM · Ships AI + the agents that ship it</div>
+          <div class="t">Product Builder · Ships AI + the agents that ship it</div>
         </div>
         <div class="links">
-          <a href="/#impact">Needle Movers</a>
+          <a href="/#strategy">Strategy</a>
+          <a href="/#impact">Shipped</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="https://www.linkedin.com/in/eshan-deane/" target="_blank" rel="noopener">LinkedIn</a>

@@ -235,6 +235,48 @@ a.stat:hover {
   margin: -2px 0 8px;
 }
 
+/* Stat band - 3-tile hero strip (bolder numbers) */
+.statband .statgrid { gap: 18px; }
+.statband .statgrid .stat { padding: 36px 32px; }
+.statband .statgrid .stat .num { font-size: 2.8rem; }
+
+/* Recognition section */
+.recognition { padding-top: 56px; padding-bottom: 32px; }
+.recog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.recog-card {
+  background: var(--bg-tint);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.recog-card .quote {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  margin: 0 0 20px;
+}
+.recog-card .quote::before { content: "\201C"; margin-right: 2px; color: var(--muted-2); }
+.recog-card .quote::after { content: "\201D"; margin-left: 2px; color: var(--muted-2); }
+.recog-card .cite {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .recog-grid { grid-template-columns: 1fr; }
+}
+
 /* ---------- Sections ---------- */
 section { padding: 96px 0; }
 .section-head {

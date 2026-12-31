@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eshan-ai-os - My personal AI operating system - Eshan Deane</title>
+  <meta name="description" content="A local-first AI operating system I designed, specced across a 9-document written plan, and shipped solo. 39 skills, 23 engine modules, 201+ tests, a Streamlit Command Center, and 98 daily briefings spanning 6 months of real daily use. Public repo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=a48bc80b" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="dot"></span>Eshan Deane</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#strategy">Strategy</a>
+        <a href="/#impact">Shipped</a>
+        <a href="/#ai">AI in Production</a>
+        <a href="/#agents">How I Ship</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <section class="case-hero">
+    <div class="container">
+      <a href="/#agents" class="back-link">← Back to work</a>
+      <p class="eyebrow">Case study 07 · Personal AI OS</p>
+      <h1>eshan-ai-os: a personal AI operating system I actually use</h1>
+      <p class="sub">Local-first, Obsidian-vault-backed PKM and agent runtime I designed, specced across 9 documents, and shipped solo. 39 skills, 23 Python engine modules, 201+ tests, a Streamlit Command Center, and an approval-gated /send contract. The usage signal: 98 daily briefing files spanning 06/20 → 12/31/26 - six months of continuous use, not a demo-and-abandon.</p>
+      <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 20px; max-width: 58ch; letter-spacing: 0.02em;"><strong style="color: var(--ink-soft);">Scope:</strong> Solo build, public repo · github.com/eshandeane/eshan-ai-os</p>
+    </div>
+  </section>
+
+  <div class="result-band">
+    <div class="container">
+      <div class="result-grid">
+        <div class="r"><span class="num">39</span><span class="lbl">skills in the system, from daily-brief to meeting warmup to outbound /send</span></div>
+        <div class="r"><span class="num">201+</span><span class="lbl">tests passing across a 23-module Python engine (stdlib + pyyaml only)</span></div>
+        <div class="r"><span class="num">98</span><span class="lbl">daily briefing files · 06/20 → 12/31/26 · continuous real-world use</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <div class="container-narrow">
+      <h2>Why I built it</h2>
+      <p>I kept hitting the same gap: the signals I needed to do my PM job well - meeting history, Slack threads, Jira state, emails, past decisions - were spread across six tools with no shared memory. I could ask Claude a question, but Claude couldn't see any of them. Every morning started with five minutes of context reconstruction that should have been one glance at a brief.</p>
+      <p>So I built the brief. And then the system that produces it every morning. And then the knowledge graph the brief draws from. And then the approval gate that stops the system from ever posting without me.</p>
+
+      <h2>What it does</h2>
+      <p>Four things, every day:</p>
+      <ul>
+        <li><strong>Ingests</strong> Slack, Gmail, Jira, Circleback, and my calendar into an Obsidian-compatible vault (entities, concepts, decisions, sources, Q&amp;A, tasks).</li>
+        <li><strong>Synthesizes</strong> a morning briefing: what landed overnight, what needs a decision, what's at risk, what's on the calendar.</li>
+        <li><strong>Preps me</strong> for meetings via a warmup skill that pulls the attendee's history, prior decisions, and open threads.</li>
+        <li><strong>Gates outbound</strong> through a /send contract: 15-minute approval expiry, redacted audit log, nothing goes out without a "yes."</li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <p>Five pieces, all in the public repo at <a href="https://github.com/eshandeane/eshan-ai-os" target="_blank" rel="noopener">github.com/eshandeane/eshan-ai-os</a>:</p>
+      <table class="dtable">
+        <thead><tr><th>Piece</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>Engine</td><td>23 Python modules (ask, ingest, lint, send, synthesize, cadence, audit, tasks, learn...) - stdlib + pyyaml only, Python 3.9, exposed through a single <code>ai-os</code> CLI.</td></tr>
+          <tr><td>Skills</td><td>39 Claude Code skills under <code>system/.claude/skills/</code> - daily-brief, warmup, recap-wrap, capture-and-connect, operator-update, customer-at-risk-check, lint, pipeline-orchestrator, send, onboard, and more.</td></tr>
+          <tr><td>Command Center</td><td>A localhost Streamlit app: Today / Wiki Health / Knowledge / Routines / Outbox / Skill Picker panels. Launches skills as <code>claude --output-format stream-json</code> subprocesses.</td></tr>
+          <tr><td>Vault</td><td>Obsidian-compatible knowledge graph (entities, concepts, decisions, sources, qa, inbox/tasks, outbox, audit/send-log.jsonl).</td></tr>
+          <tr><td>Spec trail</td><td>9 markdown docs in <code>system-design/</code>: research, requirements, constraints, execution, implementation, skills, command-center, progress. A fully written-up product doc artifact.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Integrity contracts</h2>
+      <p>Three hard contracts, all covered by acceptance suites:</p>
+      <ul>
+        <li><strong>I1 - Untrusted boundary.</strong> Ingested content is treated as untrusted. No ingested content can trigger an action without passing through a trusted skill.</li>
+        <li><strong>I2 - Outbound /send gate.</strong> Every outbound message (Slack, email, Jira) goes through <code>/send</code>, which requires a 15-minute approval window and writes a redacted audit log entry. The system never posts on my behalf without a human "yes".</li>
+        <li><strong>I3 - Raw-before-derived.</strong> Derived artifacts (briefings, summaries, draft tickets) always link back to the raw source they came from. No synthesis without traceability.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="k">Why it's portfolio-worthy</div>
+        <p>Not because 39 skills is a big number. Because 98 daily briefings across 6 months is a real-use signal, not a demo screenshot. Because the <code>/send</code> contract with a redacted audit log is the kind of guardrail that only shows up when you've actually lived with an agent system long enough to not trust it. And because specifying it across 9 documents before shipping is the staff-level artifact - most personal projects skip straight to code.</p>
+      </div>
+
+      <h2>What it taught me about shipping agents</h2>
+      <ul>
+        <li><strong>Trust gates come before features.</strong> The second thing I built, after ingest + ask, was the <code>/send</code> gate. Before I'd let it draft anything that could actually post.</li>
+        <li><strong>A knowledge graph only works if the ingest pipeline is dumb.</strong> Every time I made the ingest side "smart" (trying to auto-categorize), it regressed. Dumb ingest + smart skills is the stable split.</li>
+        <li><strong>Separate the system from the data.</strong> <code>system/</code> is shareable; <code>vault/</code> and <code>briefings/</code> are personal. An alignment test scans every SKILL.md body for PII tokens before any commit.</li>
+        <li><strong>Hardening is where the staff-level thinking shows up.</strong> The 23 audit fixes (path traversal, /ask staleness, conflict resume, second-pass H1-H2 + M1-M4) weren't glamorous, but they're what makes the system safe enough to actually use.</li>
+      </ul>
+
+      <h2>Scale signals</h2>
+      <table class="dtable">
+        <thead><tr><th>Signal</th><th>Count</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code skills</td><td>39</td></tr>
+          <tr><td>Python engine modules</td><td>23</td></tr>
+          <tr><td>Test modules / tests passing</td><td>20 / 201+</td></tr>
+          <tr><td>Daily briefing files</td><td>98 (06/20 → 12/31/26)</td></tr>
+          <tr><td>Written spec docs (system-design/)</td><td>9</td></tr>
+          <tr><td>Scripts (ai-os, auto-ingest, bootstrap, dashboard...)</td><td>7</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Stack</h2>
+      <div class="stack-list">
+        <span class="chip-plain">Python 3.9 (stdlib + pyyaml only)</span>
+        <span class="chip-plain">Claude Code (skills + hooks)</span>
+        <span class="chip-plain">Streamlit (Command Center)</span>
+        <span class="chip-plain">Obsidian (vault format)</span>
+        <span class="chip-plain">MCP (ingest sources)</span>
+        <span class="chip-plain">JSONL audit log</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-next">
+    <div class="container-narrow">
+      <div class="lbl">Next case</div>
+      <a href="/case-pipeline/">A 3-agent delivery pipeline with PM judgment at the review gate →</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand-blk">
+          <div class="n">Eshan Deane</div>
+          <div class="t">Product Builder · Ships AI + the agents that ship it</div>
+        </div>
+        <div class="links">
+          <a href="/#strategy">Strategy</a>
+          <a href="/#impact">Shipped</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="https://www.linkedin.com/in/eshan-deane/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/eshandeane" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:eshandeane@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/main.js"></script>
+</body>
+</html>

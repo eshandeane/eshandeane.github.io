@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q1 2027 Expo Strategy - Research-backed bets I authored - Eshan Deane</title>
+  <meta name="description" content="Research-backed strategy artifact: a 22-slide Q1 2027 strategy for the Expo platform (formerly FDE), backed by 3,849 Jira tickets, 61 Slack channels, 67 meetings, and 213 workspaces of primary research. Distilled into 4+4 bets with a 4-quarter staircase to 45-day launches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=a48bc80b" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="dot"></span>Eshan Deane</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#strategy">Strategy</a>
+        <a href="/#impact">Shipped</a>
+        <a href="/#ai">AI in Production</a>
+        <a href="/#agents">How I Ship</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <section class="case-hero">
+    <div class="container">
+      <a href="/#strategy" class="back-link">← Back to work</a>
+      <p class="eyebrow">Case study 01 · Research-backed strategy</p>
+      <h1>A Q1 2027 strategy for Expo, backed by primary research</h1>
+      <p class="sub">Asked to set the plan for the Expo platform (formerly FDE) in Q1 2027. Ran four independent research cuts first - 3,849 Jira tickets, 61 Slack channels, 67 meetings, 213 workspaces - then distilled the evidence into two arms, four goals, eight bets, and two asks. The output: a 22-slide deck authored 12/17/26 with a 4-quarter staircase to 45-day launches.</p>
+      <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 20px; max-width: 58ch; letter-spacing: 0.02em;"><strong style="color: var(--ink-soft);">Scope:</strong> Solo research + authoring: 4 research cuts, 22-slide deck, 4+4 bets</p>
+    </div>
+  </section>
+
+  <div class="result-band">
+    <div class="container">
+      <div class="result-grid">
+        <div class="r"><span class="num">3,849</span><span class="lbl">Jira tickets analyzed (theme-clustered, 40 slowest deep-dived)</span></div>
+        <div class="r"><span class="num">4 + 4</span><span class="lbl">Deployment + Growth bets, each with an explicit worked-if test</span></div>
+        <div class="r"><span class="num">90 → 45 d</span><span class="lbl">4-quarter staircase, 15 d compression per quarter</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <div class="container-narrow">
+      <h2>The ask</h2>
+      <p>Set the Q1 2027 plan for Expo - the distributor-onboarding platform I've been shipping into, formerly called FDE. Expo now owns the entire Distributor Partner org infrastructure (sales, onboarding, growth, support, finance). The company-wide goal reset in December: Go Live in 45 Days + 80% onboarding reduction in 90 days, with ARPA per DP as the new North Star.</p>
+      <p>My Director framed the brief as the one every strategic PM gets: don't wait to be assigned a problem, pitch the problem and the strategy to leadership, like an end-to-end consultant. I ran it that way.</p>
+
+      <h2>Why strategy, not features</h2>
+      <p>The platform has been shipping fast - six straight months of implementation compression (147 → 60.5 d, Feb → Jul kickoffs locked). The next step isn't "ship more features." It's name the five highest-impact root causes behind what's left, scope them to the team that can actually move them, commit to worked-if tests, and defend the numbers per cut. That's the gap a strategic PM artifact closes.</p>
+      <p>I also drew a scope line that leadership asked me to defend: Product + Support are out of this phase. All four Deployment bets are self-contained, which means I could ship the strategy without cross-team dependencies and revisit cross-team scope in Q2.</p>
+
+      <h2>How I investigated</h2>
+      <p>Four independent cuts across 2026 data, voice, and leadership input. Qualitative findings triangulated across Jira, Slack, and Circleback before I claimed them.</p>
+      <table class="dtable">
+        <thead><tr><th>Source</th><th>Volume + method</th><th>What it revealed</th></tr></thead>
+        <tbody>
+          <tr><td>Jira (DOT project)</td><td>3,849 tickets in 2026; theme clustering + comment deep-dive on the 40 slowest</td><td>Cycle times by theme. 70% of slow-time is not engineering.</td></tr>
+          <tr><td>Slack (dp-* channels)</td><td>61 channels, 14 deep-swept; 78 pain mentions classified by theme and blocker side</td><td>DP-side blockers, credential drift, trust signals.</td></tr>
+          <tr><td>Circleback meetings + 1:1 interviews</td><td>67 meetings sampled from ~800 in 2026; direct interviews with DTMs + Deployment lead</td><td>93 pain signals. Firsthand field perspective.</td></tr>
+          <tr><td>FDE MCP (Control Tower)</td><td>213 workspaces; kickoff dates, launchStatus, in-flight stage per account</td><td>Launch-speed baseline by kickoff cohort. Drift-excluded operating book.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What the data said</h2>
+      <p>I ranked the five highest-impact root causes behind slow launches by evidence strength, then attached each one to the bet that would move it. Four of five flagged H (high) evidence; one M (medium).</p>
+      <table class="dtable">
+        <thead><tr><th>Problem</th><th>Impact if solved</th><th>Evid.</th><th>Attacked by</th></tr></thead>
+        <tbody>
+          <tr><td>Data fails validation at intake (7 DPs)</td><td>Gates downstream work; biggest single Slack-sourced pain</td><td>H</td><td>Bet 2</td></tr>
+          <tr><td>Spec intake ambiguity (30% of slow-time)</td><td>~30% faster ticket cycle; biggest DTM time sink</td><td>H</td><td>Bets 1 + 2</td></tr>
+          <tr><td>Configure-X cycle times (JIT 110 d, Chain 107 d)</td><td>Collapses single-ticket drag; eliminates 8–12 tix/DP</td><td>H</td><td>Bet 3</td></tr>
+          <tr><td>DP-side no-shows + missed commits</td><td>~22% faster; removes the biggest externality</td><td>H</td><td>Bet 4</td></tr>
+          <tr><td>Pricing as last-mile launch blocker</td><td>Removes GA-day blocker for 5 affected DPs</td><td>M</td><td>Supporting workstream</td></tr>
+        </tbody>
+      </table>
+      <p>A hypothesis tree, not a facts list. Q1 is the validation period - I ship the bets and measure whether the metric moves.</p>
+
+      <h2>The four Deployment bets</h2>
+      <p>Each one is scoped to end-of-January with an explicit worked-if condition.</p>
+      <h3>Bet 1 · Dynamic Intakes rollout (ERP-specific intake forms)</h3>
+      <p>Shipped: Aspen, QBO, QBD. Next: Entree, Necta, OnTrace, Casa Buena. Plus 8 ERPs to complete (NetSuite, Odoo, Oracle, D365, Birchstreet, Sage, Monarch, Seasoft). <strong>Worked if:</strong> intake time drops and zero spec-ambiguity tickets on supported ERPs.</p>
+      <h3>Bet 2 · Data Validation layer</h3>
+      <p>Three validation surfaces live by end of January: validate data formatting + spec match on upload; validate data formatting on sync runs; validate intake answers for completeness + ambiguity. <strong>Worked if:</strong> errors caught at upload, sync, and intake surfaces before reaching the DTM queue.</p>
+      <h3>Bet 3 · End-to-end Autopilot</h3>
+      <p>Six Autopilot surfaces by end of January: portal creation + auto-configure from spec + Integration Hub syncs; auto-approve + auto-post meeting updates; landing page + marketing material generation. <strong>Worked if:</strong> DTM manual touch-time per DP drops and zero manual setup on the 6 surfaces for new DPs.</p>
+      <h3>Bet 4 · Escalation matrix</h3>
+      <p>DP-side drifts + non-responses tiered by day thresholds; delivery-side Jira due-date slips tiered; engineering blockers given a named-owner escalation path. <strong>Worked if:</strong> DP-wait median drops, Jira due-date slips drop, engineering blockers resolved ≤5 days from escalation.</p>
+
+      <h2>The four Growth bets</h2>
+      <p>Deployment delivers logos. Growth converts them to revenue. Four bets attack the 22% post-launch adoption ceiling and the GM async gap.</p>
+      <ul>
+        <li><strong>Feature-request visibility + escalation.</strong> 3 comm surfaces live by end-January: per-ticket status + latest dev update for GM-raised tickets, SLA + named owner, breach → escalation matrix.</li>
+        <li><strong>Addon revenue projections per DP.</strong> Projected monthly uplift per addon from the DP's own order + invoice data. Pay + Influence + Enterprise Cafe live; YCAI pending Sko-sourced benchmark. Growth pitches the DP's own numbers.</li>
+        <li><strong>Knowledge hub.</strong> Hub in Expo as single source of truth. Policy: articles ship with every release, not best-effort.</li>
+        <li><strong>Post-launch adoption motion.</strong> DP portal to-do funnel: MSA → walkthrough → feature training. Post-launch cadence automation in Expo. Reactivation sequence builder for the 365d+/0% cohort.</li>
+      </ul>
+
+      <h2>The 4-quarter staircase</h2>
+      <p>Baseline is 87 d launched median today. Bets compound over 4 quarters to deliver 45 d as a cohort reality. Compression of 15 d per quarter.</p>
+      <table class="dtable">
+        <thead><tr><th>Quarter</th><th>Commit</th><th>What lands</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 2027</td><td>≥50% within 90 d</td><td>Bets land; in-flight tail closes</td></tr>
+          <tr><td>Q2 2027</td><td>≥50% within 75 d</td><td>Autopilot compounds; Data Validation steady-state</td></tr>
+          <tr><td>Q3 2027</td><td>≥50% within 60 d</td><td>DP-side SLA holds; escalation tiers mature</td></tr>
+          <tr><td>Q4 2027</td><td>≥50% within 45 d</td><td>45 d target lands as a cohort reality</td></tr>
+        </tbody>
+      </table>
+      <p>45 d is a full-year commit, not a one-quarter miracle. The staircase makes the compression plan auditable at each step.</p>
+
+      <h2>Risks + asks</h2>
+      <p>Named five risks with mitigations, plus two asks to leadership.</p>
+      <ul>
+        <li><strong>Deployment scope (Product + Support out of phase):</strong> no cross-team dependencies - the 4 Deployment bets are self-contained; revisit in Q2.</li>
+        <li><strong>Pay activations blocked by DP bank economics:</strong> scope to Pay-viable subset; revisit structural pricing in Q2.</li>
+        <li><strong>Autopilot depends on Cut+Dry product APIs:</strong> Deployment escalation path + dependency tracker.</li>
+        <li><strong>Growth operating model unresolved (≥4 months):</strong> scope Bet 2 to what's committable today; revisit after operating model lands.</li>
+        <li><strong>DTM reversion to spreadsheets (trust loss):</strong> dashboard UX + write-frequency metric.</li>
+      </ul>
+      <p><strong>Asks:</strong> confirm the 4 locked goals (≥50% within 90 d / median 4 DPs/DTM / median CPO% 14 → 20% / +4 Pay + 12 YCAI) and open a vendor-escalation path for external ERP partners.</p>
+
+      <div class="callout">
+        <div class="k">Scorecard</div>
+        <p>Leadership reads monthly: Goal 1A hit-rate, Goal 1B median DPs/DTM, Goal 2A sub-20% CPO band count, Goal 2B Pay + YCAI attach, launch-speed median by cohort, drift rate, Dynamic Intakes ERP coverage %. Ops reads weekly: first-cohort launches, Deployment lead posts Tuesdays, Autopilot shipping cadence, Growth dashboard internal usage, open blockers by DP.</p>
+      </div>
+
+      <h2>What I'd change</h2>
+      <ul>
+        <li><strong>I'd have run this strategy loop earlier.</strong> The research was the easy part - the hard part was accepting that leading with a 22-slide strategy (instead of shipping another feature) is the staff-PM move, not a vanity artifact. My Director had to coach me into it.</li>
+        <li><strong>Growth operating model should have been resolved first.</strong> I scoped Bet 2 to what's committable today, but a full Growth strategy needs a stable operating model under it. Q2 unblocks this.</li>
+        <li><strong>Supporting workstreams (Interactive Pricing walkthrough, Kickoff whiteboard → GA anchor, In-flight closure discipline) need naming earlier.</strong> I had to add a separate "supporting work" slide because the bets alone didn't carry the measurement anchor. Next cycle, I'd bake measurement into the bet.</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <div class="stack-list">
+        <span class="chip-plain">Jira (DOT project, 2026)</span>
+        <span class="chip-plain">Slack (dp-* channels)</span>
+        <span class="chip-plain">Circleback (meeting pain sweep)</span>
+        <span class="chip-plain">FDE MCP (Control Tower)</span>
+        <span class="chip-plain">Billed revenue + Distributor Cube</span>
+        <span class="chip-plain">1:1 GM interviews (12/17)</span>
+        <span class="chip-plain">2026 Growth sync longitudinal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-next">
+    <div class="container-narrow">
+      <div class="lbl">Next case</div>
+      <a href="/case-platform/">Compressed platform onboarding 2.4x →</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand-blk">
+          <div class="n">Eshan Deane</div>
+          <div class="t">Product Builder · Ships AI + the agents that ship it</div>
+        </div>
+        <div class="links">
+          <a href="/#strategy">Strategy</a>
+          <a href="/#impact">Shipped</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="https://www.linkedin.com/in/eshan-deane/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/eshandeane" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:eshandeane@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/main.js"></script>
+</body>
+</html>
